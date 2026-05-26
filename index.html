@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>content ideas — @rchhhll</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300;1,400&display=swap');
+
+    :root {
+      --bg: #0a0a0a;
+      --surface: #111111;
+      --surface2: #181818;
+      --border: #222222;
+      --accent: #c8a96e;
+      --accent2: #8b7355;
+      --text: #e8e4dc;
+      --muted: #666;
+      --tag-bg: #1a1a1a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      min-height: 100vh;
+      padding: 0 0 80px 0;
+    }
+
+    header {
+      padding: 48px 32px 32px;
+      border-bottom: 1px solid var(--border);
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .header-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-family: 'DM Sans', sans-serif;
+      font-size: clamp(28px, 5vw, 48px);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .handles {
+      display: flex;
+      gap: 10px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .handle {
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      padding: 6px 12px;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .handle span {
+      color: var(--accent);
+    }
+
+    .stats {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      align-items: flex-end;
+    }
+
+    .stat {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: right;
+    }
+
+    .stat strong {
+      color: var(--text);
+      font-weight: 400;
+    }
+
+    /* filters */
+    .filters {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 24px 32px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .filter-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border: 1px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+      border-radius: 2px;
+      transition: all 0.15s;
+    }
+
+    .filter-btn:hover,
+    .filter-btn.active {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: rgba(200,169,110,0.06);
+    }
+
+    /* main grid */
+    .main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 32px;
+    }
+
+    .section-label {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      margin-top: 48px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-label::after {
+      content: '';
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .section-label:first-child {
+      margin-top: 0;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+    }
+
+    .card {
+      background: var(--surface);
+      padding: 24px;
+      cursor: pointer;
+      transition: background 0.15s;
+      position: relative;
+    }
+
+    .card:hover {
+      background: var(--surface2);
+    }
+
+    .card.expanded {
+      background: var(--surface2);
+      grid-column: 1 / -1;
+    }
+
+    .card-platform {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .platform-ig { color: #c45082; }
+    .platform-tt { color: #69c4c4; }
+    .platform-both { color: var(--accent); }
+
+    .card-title {
+      font-size: 15px;
+      font-weight: 400;
+      line-height: 1.35;
+      margin-bottom: 10px;
+      color: var(--text);
+    }
+
+    .card-hook {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.5;
+      margin-bottom: 14px;
+      font-style: italic;
+    }
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .tag {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 3px 8px;
+      background: var(--tag-bg);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 1px;
+    }
+
+    .card-details {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+
+    .card.expanded .card-details {
+      display: block;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    @media (max-width: 600px) {
+      .detail-grid { grid-template-columns: 1fr; }
+    }
+
+    .detail-section h4 {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent2);
+      margin-bottom: 10px;
+    }
+
+    .detail-section ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+    }
+
+    .detail-section ul li {
+      font-size: 13px;
+      color: var(--text);
+      line-height: 1.45;
+      padding-left: 12px;
+      position: relative;
+    }
+
+    .detail-section ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .difficulty {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 1px;
+      border: 1px solid;
+    }
+
+    .difficulty.easy { color: #7ab87a; border-color: #2a3d2a; background: #0f1f0f; }
+    .difficulty.medium { color: var(--accent); border-color: #3d3020; background: #1a1508; }
+    .difficulty.high { color: #b87a7a; border-color: #3d1f1f; background: #1f0a0a; }
+
+    .collapse-btn {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      margin-top: 16px;
+      padding: 0;
+      text-transform: uppercase;
+    }
+
+    .collapse-btn:hover { color: var(--text); }
+
+    .expand-hint {
+      font-family: 'DM Mono', monospace;
+      font-size: 10px;
+      color: var(--border);
+      position: absolute;
+      bottom: 14px;
+      right: 16px;
+      transition: color 0.15s;
+    }
+
+    .card:hover .expand-hint { color: var(--muted); }
+    .card.expanded .expand-hint { display: none; }
+
+    /* hidden cards for filtering */
+    .card[data-hidden="true"] {
+      display: none;
+    }
+
+    .no-results {
+      grid-column: 1 / -1;
+      background: var(--surface);
+      padding: 48px;
+      text-align: center;
+      font-family: 'DM Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer {
+      max-width: 900px;
+      margin: 64px auto 0;
+      padding: 0 32px;
+      font-family: 'DM Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div>
+      <div class="header-label">Content Ideas</div>
+      <h1>built for <em>rachel</em></h1>
+      <div class="handles">
+        <div class="handle"><span>ig</span> @rchhhll</div>
+        <div class="handle"><span>tt</span> @rchhhll_</div>
+        <div class="handle"><span>nyc</span> underground fashion</div>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><strong>129K</strong> instagram followers</div>
+      <div class="stat"><strong>238.9K</strong> tiktok followers</div>
+      <div class="stat"><strong>3.2M</strong> tiktok likes</div>
+    </div>
+  </div>
+</header>
+
+<div class="filters">
+  <button class="filter-btn active" data-filter="all">All ideas</button>
+  <button class="filter-btn" data-filter="ig">Instagram only</button>
+  <button class="filter-btn" data-filter="tt">TikTok only</button>
+  <button class="filter-btn" data-filter="both">Cross-post</button>
+  <button class="filter-btn" data-filter="ootd">OOTD</button>
+  <button class="filter-btn" data-filter="archive">Archive fashion</button>
+  <button class="filter-btn" data-filter="nyc">NYC</button>
+  <button class="filter-btn" data-filter="lifestyle">Lifestyle</button>
+  <button class="filter-btn" data-filter="music">Music</button>
+</div>
+
+<div class="main" id="main">
+
+  <!-- ─── HIGH-PERFORMING OOTD ─── -->
+  <div class="section-label">High-performing OOTD</div>
+  <div class="cards" id="cards-ootd">
+
+    <div class="card" data-cats="both ootd archive" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty medium">medium effort</span>
+      </div>
+      <div class="card-title">Grail piece reveal — slow zoom, no talking</div>
+      <div class="card-hook">"show the piece before you show the fit"</div>
+      <div class="card-tags">
+        <span class="tag">archive</span>
+        <span class="tag">rick owens</span>
+        <span class="tag">lgb</span>
+        <span class="tag">reveal format</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Start with a close-up of just the label/tag or a key detail (seam, hardware, zipper)</li>
+              <li>Pull back slowly to reveal the full piece laid flat or on a hanger</li>
+              <li>Cut to styled on body — no explanation, let the piece talk</li>
+              <li>Use a trending underground track (2hollis, Nettspend, Playboi Carti deep cut)</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works for you</h4>
+            <ul>
+              <li>Your archive taste is your main differentiator — lean into the anticipation format</li>
+              <li>Saves you talking on camera while still being engaging</li>
+              <li>Archive fashion communities on TikTok have extremely high repost rates</li>
+              <li>Works as a Reel carousel too — swipe reveal format</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Caption angle</h4>
+            <ul>
+              <li>"waited 8 months for this" / "finally" — no other context</li>
+              <li>Let the comments ask questions, reply with lore</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Hashtags</h4>
+            <ul>
+              <li>#archivefashion #rickowens #underground #fashiontiktok</li>
+              <li>#grail #vintagefashion #darkfashion</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="both ootd" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">Morning fit check — bedroom/apartment lighting</div>
+      <div class="card-hook">"the raw version of your aesthetic before the street"</div>
+      <div class="card-tags">
+        <span class="tag">ootd</span>
+        <span class="tag">morning</span>
+        <span class="tag">tumblr</span>
+        <span class="tag">authentic</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Mirror selfie or self-timer, natural window light in your apartment</li>
+              <li>No ring light, no professional setup — grainy is fine, even preferred</li>
+              <li>Show the full outfit + one close-up detail shot in a carousel on IG</li>
+              <li>On TikTok: quick get-ready cut with "what I'm wearing today" on-screen text</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works for you</h4>
+            <ul>
+              <li>129K on IG means people want access — bedroom content feels intimate</li>
+              <li>Tumblr girl aesthetic performs very well right now and aligns with your tags</li>
+              <li>Low effort = more volume = more chances to hit the algorithm</li>
+              <li>Morning light in NYC apartments hits different — use it</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="ig ootd archive" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-ig">● instagram</span>
+        <span class="difficulty medium">medium effort</span>
+      </div>
+      <div class="card-title">10-slide carousel: one outfit, 10 different angles</div>
+      <div class="card-hook">"instagram carousels are algorithmically favored right now"</div>
+      <div class="card-tags">
+        <span class="tag">carousel</span>
+        <span class="tag">ootd</span>
+        <span class="tag">detail shots</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Slide 1: full body, best angle</li>
+              <li>Slides 2–5: details (shoes close-up, fabric texture, label, hardware)</li>
+              <li>Slides 6–8: different poses or backgrounds around NYC</li>
+              <li>Slides 9–10: one candid + one aesthetic landscape/street shot</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works for you</h4>
+            <ul>
+              <li>IG's algorithm heavily boosts carousels — people swipe = longer time on post</li>
+              <li>Your detail shots can showcase the archive pieces your followers want to see</li>
+              <li>NYC as backdrop = built-in visual interest every slide</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="tt ootd" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-tt">● tiktok</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">"Rate my outfit 1-10" with a polarizing piece</div>
+      <div class="card-hook">"intentionally divisive = comment section explodes"</div>
+      <div class="card-tags">
+        <span class="tag">engagement bait</span>
+        <span class="tag">ootd</span>
+        <span class="tag">controversial</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Wear something intentionally polarizing — heavy Rick Owens, extreme proportions</li>
+              <li>Add "rate this 1-10" as on-screen text, say nothing else</li>
+              <li>Let the comment section fight it out — respond to a few</li>
+              <li>The divisiveness drives TikTok to push it further</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works for you</h4>
+            <ul>
+              <li>Underground fashion is inherently polarizing to mainstream audiences</li>
+              <li>Your existing followers will defend you = comment ratio goes wild</li>
+              <li>TikTok's algorithm rewards comments above all other engagement signals</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+  </div>
+
+  <!-- ─── ARCHIVE FASHION CONTENT ─── -->
+  <div class="section-label">Archive fashion content</div>
+  <div class="cards" id="cards-archive">
+
+    <div class="card" data-cats="tt archive" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-tt">● tiktok</span>
+        <span class="difficulty medium">medium effort</span>
+      </div>
+      <div class="card-title">Shoe collection showcase — you already started this</div>
+      <div class="card-hook">"you made a shoe vid, make it a series"</div>
+      <div class="card-tags">
+        <span class="tag">shoes</span>
+        <span class="tag">collection</span>
+        <span class="tag">archive</span>
+        <span class="tag">series</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Part 1 was the overview — now do deep dives: one shoe per video</li>
+              <li>Format: where you found it, what you paid, what it pairs with</li>
+              <li>Lay them flat on a nice surface, film top-down with natural light</li>
+              <li>Show the soles, the wear, the details that prove they're real</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Series expansion ideas</h4>
+            <ul>
+              <li>"my most worn shoe this month" monthly recurring format</li>
+              <li>"shoes i regret" — high performing vulnerable format</li>
+              <li>"what i'd buy if i had $5K right now" wishlist version</li>
+              <li>Rank your collection tier list — high comment potential</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="both archive" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty high">high effort</span>
+      </div>
+      <div class="card-title">Full wardrobe breakdown — every archive piece explained</div>
+      <div class="card-hook">"the deep lore video that turns followers into fans"</div>
+      <div class="card-tags">
+        <span class="tag">wardrobe</span>
+        <span class="tag">archive</span>
+        <span class="tag">lore</span>
+        <span class="tag">high value</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Walk through each archive piece — era, designer, how you got it</li>
+              <li>Keep it fast-paced, use text overlays so it works muted</li>
+              <li>IG version: multi-part Reels series (3–4 parts)</li>
+              <li>TikTok version: one long video or multi-part series</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why this performs</h4>
+            <ul>
+              <li>Archive community rewards deep knowledge — you clearly have it</li>
+              <li>High save rate = IG algorithm boost (saves > likes)</li>
+              <li>TikTok fashion community reposts/stitches knowledge content</li>
+              <li>Establishes you as a taste authority, not just a pretty outfit poster</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="tt archive" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-tt">● tiktok</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">"What I'd wear to [event]" in full archive fits</div>
+      <div class="card-hook">"easy hook, showcases your taste, easy to make in batches"</div>
+      <div class="card-tags">
+        <span class="tag">styling</span>
+        <span class="tag">archive</span>
+        <span class="tag">hypothetical</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>Angles to try</h4>
+            <ul>
+              <li>"what i'd wear to a Nettspend show" — ties to your music taste</li>
+              <li>"what i'd wear to a gallery opening in NYC"</li>
+              <li>"what i'd wear to the met gala (underground edition)"</li>
+              <li>"what i'd wear if I had no budget" — grail version</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Format tips</h4>
+            <ul>
+              <li>Quick cuts between pieces, 15–30 seconds total</li>
+              <li>On-screen text only, no voiceover needed</li>
+              <li>Use a trending sound that fits your aesthetic</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="both archive" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty medium">medium effort</span>
+      </div>
+      <div class="card-title">Thrift/vintage haul — NYC edition</div>
+      <div class="card-hook">"NYC thrifting lore is its own content category"</div>
+      <div class="card-tags">
+        <span class="tag">haul</span>
+        <span class="tag">thrift</span>
+        <span class="tag">nyc</span>
+        <span class="tag">archive</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Film yourself shopping at your go-to spots — even if you don't buy</li>
+              <li>Show the process of digging, what you passed on and why</li>
+              <li>The finds matter less than your perspective on them</li>
+              <li>Share price paid — people love the economics of archive thrifting</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works</h4>
+            <ul>
+              <li>NYC thrift spots are aspirational content for non-NYC followers</li>
+              <li>Haul content has extremely reliable engagement</li>
+              <li>Your taste filters the content — it's not generic haul content</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+  </div>
+
+  <!-- ─── NYC LIFESTYLE ─── -->
+  <div class="section-label">NYC lifestyle</div>
+  <div class="cards" id="cards-nyc">
+
+    <div class="card" data-cats="both nyc lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">Day in NYC with outfit transitions through the day</div>
+      <div class="card-hook">"the city is your set — use it"</div>
+      <div class="card-tags">
+        <span class="tag">nyc</span>
+        <span class="tag">vlog</span>
+        <span class="tag">ootd</span>
+        <span class="tag">lifestyle</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Morning fit → afternoon fit → night fit through the day</li>
+              <li>Film incidentally — not posed, just you moving through the city</li>
+              <li>B-roll: subway, streets, coffee spots — nothing needs to be fancy</li>
+              <li>Edit with a consistent grain filter that matches your aesthetic</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Angles to differentiate</h4>
+            <ul>
+              <li>Underground NYC spots — not the tourist areas</li>
+              <li>Show where you actually go (galleries, record stores, spots)</li>
+              <li>Let it be mundane — authenticity > polish for your demographic</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="tt nyc lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-tt">● tiktok</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">NYC fits in the wild — people-watch and rate</div>
+      <div class="card-hook">"react format drives massive watch time"</div>
+      <div class="card-tags">
+        <span class="tag">nyc</span>
+        <span class="tag">reaction</span>
+        <span class="tag">fashion</span>
+        <span class="tag">commentary</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Film street style you notice (ask permission or shoot from afar)</li>
+              <li>Give your honest take — specific, not generic praise</li>
+              <li>Your underground/archive lens is the differentiator here</li>
+              <li>Stitch or duet format also works</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works</h4>
+            <ul>
+              <li>Commentary content = high watch time = TikTok push</li>
+              <li>NYC street style has massive global aspirational appeal</li>
+              <li>Your taste makes your takes credible and worth hearing</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="ig nyc lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-ig">● instagram</span>
+        <span class="difficulty medium">medium effort</span>
+      </div>
+      <div class="card-title">NYC location series — same spot, different fits</div>
+      <div class="card-hook">"recurring location gives your feed a visual anchor"</div>
+      <div class="card-tags">
+        <span class="tag">nyc</span>
+        <span class="tag">series</span>
+        <span class="tag">ootd</span>
+        <span class="tag">feed aesthetic</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Pick 2–3 NYC spots with strong visual backdrops</li>
+              <li>Return to them across seasons with different fits</li>
+              <li>This creates a recognizable visual language for your feed</li>
+              <li>Could be a parking garage, an alley, a rooftop — something with texture</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works</h4>
+            <ul>
+              <li>Feed consistency drives profile visits → follow conversions</li>
+              <li>Recurring locations become part of your brand identity</li>
+              <li>Seasonal variation keeps it fresh with low creative overhead</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+  </div>
+
+  <!-- ─── MUSIC-TIED CONTENT ─── -->
+  <div class="section-label">Music-tied content</div>
+  <div class="cards" id="cards-music">
+
+    <div class="card" data-cats="both music ootd" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">"What I'd wear to [artist] show" — Nettspend, 2hollis, Carti</div>
+      <div class="card-hook">"tie your taste to music your followers already love"</div>
+      <div class="card-tags">
+        <span class="tag">music</span>
+        <span class="tag">nettspend</span>
+        <span class="tag">2hollis</span>
+        <span class="tag">ootd</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Use the artist's actual music as the sound (cleared for TikTok)</li>
+              <li>Build the outfit around the artist's visual world</li>
+              <li>Quick cut OOTD with on-screen text "nettspend show fit"</li>
+              <li>Tag the artist — sometimes they repost fan content</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Artist-specific angles</h4>
+            <ul>
+              <li>Nettspend: underground, raw, distressed — you clearly know this</li>
+              <li>2hollis: more editorial, sleek — contrast with above</li>
+              <li>Playboi Carti: all-black, avant-garde, pieces with presence</li>
+              <li>Glokk40spaz: street-leaning — interesting styling challenge</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="tt music" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-tt">● tiktok</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">Get ready to [specific song] — fit reveal format</div>
+      <div class="card-hook">"GRWMs drive the highest watch completion rates on TikTok"</div>
+      <div class="card-tags">
+        <span class="tag">grwm</span>
+        <span class="tag">music</span>
+        <span class="tag">trending sound</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Film getting dressed to an underground/niche track you love</li>
+              <li>The song choice IS the content — pick something that fits your taste</li>
+              <li>No need to show your face — just the fit coming together</li>
+              <li>End on the full fit with the best angle</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Song sourcing tips</h4>
+            <ul>
+              <li>Use tracks before they blow up — your audience appreciates that</li>
+              <li>SoundCloud and Audiomack deep cuts work on TikTok</li>
+              <li>Early use of a track that blows up = massive organic reach later</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="both music lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty medium">medium effort</span>
+      </div>
+      <div class="card-title">Concert/show coverage — outfits + atmosphere + music</div>
+      <div class="card-hook">"you're already there — just film it"</div>
+      <div class="card-tags">
+        <span class="tag">concert</span>
+        <span class="tag">nyc</span>
+        <span class="tag">lifestyle</span>
+        <span class="tag">music</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Pre-show outfit check + venue B-roll + crowd energy</li>
+              <li>Capture the aesthetic of the crowd — underground shows in NYC are visually rich</li>
+              <li>Stitch together as a vibe reel, not a documentation video</li>
+              <li>Post within 24h for maximum relevance</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works</h4>
+            <ul>
+              <li>Concert content gets stitched/dueted by other attendees = reach multiplier</li>
+              <li>FOMO-driving content for followers who weren't there</li>
+              <li>Artist's followers discover you through the tag</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+  </div>
+
+  <!-- ─── ENGAGEMENT-DRIVING FORMATS ─── -->
+  <div class="section-label">Engagement-driving formats</div>
+  <div class="cards" id="cards-engage">
+
+    <div class="card" data-cats="tt lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-tt">● tiktok</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">"Tell me your budget and I'll style you in my aesthetic"</div>
+      <div class="card-hook">"comment-bait that shows off your taste"</div>
+      <div class="card-tags">
+        <span class="tag">interactive</span>
+        <span class="tag">styling</span>
+        <span class="tag">comments</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Post an outfit and ask followers to drop their budget in comments</li>
+              <li>Reply with specific pieces for their price range — quick text replies</li>
+              <li>Turn popular replies into response videos (huge engagement loop)</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Why it works</h4>
+            <ul>
+              <li>Creates reply video content automatically</li>
+              <li>Your knowledge of budget archive sources is genuinely valuable</li>
+              <li>People tag friends who need styling advice</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="both lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-both">● both platforms</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">This or that — two fits, one occasion</div>
+      <div class="card-hook">"binary choices maximize comment participation"</div>
+      <div class="card-tags">
+        <span class="tag">this or that</span>
+        <span class="tag">interactive</span>
+        <span class="tag">ootd</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>How to execute</h4>
+            <ul>
+              <li>Show two distinct fits for the same occasion side by side or back to back</li>
+              <li>Make it a genuine dilemma — not one clearly better</li>
+              <li>Ask "A or B" — nothing else needed in caption</li>
+              <li>Pin top comment, engage with replies for 30 minutes after posting</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Angles that work for you</h4>
+            <ul>
+              <li>Archive vs. contemporary piece in same silhouette</li>
+              <li>Two different underground aesthetics for the same event</li>
+              <li>Day version vs. night version of a piece</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+    <div class="card" data-cats="ig lifestyle" onclick="toggleCard(this)">
+      <div class="card-platform">
+        <span class="platform-ig">● instagram</span>
+        <span class="difficulty easy">low effort</span>
+      </div>
+      <div class="card-title">IG Stories Q&A — fashion advice from your perspective</div>
+      <div class="card-hook">"low-effort content that builds parasocial connection fast"</div>
+      <div class="card-tags">
+        <span class="tag">stories</span>
+        <span class="tag">q&a</span>
+        <span class="tag">engagement</span>
+      </div>
+      <div class="card-details">
+        <div class="detail-grid">
+          <div class="detail-section">
+            <h4>Question prompts that work</h4>
+            <ul>
+              <li>"What do you want to know about archive fashion?"</li>
+              <li>"Ask me anything about my closet"</li>
+              <li>"What should I style next?"</li>
+              <li>"Best piece I own under $100" — let them guess</li>
+            </ul>
+          </div>
+          <div class="detail-section">
+            <h4>Tips for max engagement</h4>
+            <ul>
+              <li>Post Q&A sticker right after uploading a reel — momentum carries over</li>
+              <li>Answer in video stories, not text — video answers feel more personal</li>
+              <li>Save best answers as highlights for evergreen content</li>
+            </ul>
+          </div>
+        </div>
+        <button class="collapse-btn" onclick="toggleCard(this.parentElement.parentElement); event.stopPropagation()">↑ collapse</button>
+      </div>
+      <span class="expand-hint">+ expand</span>
+    </div>
+
+  </div>
+
+  <!-- ─── POSTING STRATEGY ─── -->
+  <div class="section-label">Posting strategy</div>
+  <div class="cards" style="grid-template-columns: 1fr 1fr; display: grid; gap: 1px; background: var(--border); border: 1px solid var(--border);">
+    <div class="card" style="cursor: default;">
+      <div class="card-platform"><span class="platform-ig">● instagram</span></div>
+      <div class="card-title" style="margin-bottom: 16px;">Instagram rhythm</div>
+      <div class="detail-section">
+        <h4>Posting cadence</h4>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>3–4 Reels per week (algorithm priority)</li>
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>1 carousel per week (high save rate = boost)</li>
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>Daily stories (keeps you top of feed)</li>
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>Best times: 11am–1pm EST or 7pm–9pm EST</li>
+        </ul>
+      </div>
+    </div>
+    <div class="card" style="cursor: default;">
+      <div class="card-platform"><span class="platform-tt">● tiktok</span></div>
+      <div class="card-title" style="margin-bottom: 16px;">TikTok rhythm</div>
+      <div class="detail-section">
+        <h4>Posting cadence</h4>
+        <ul style="list-style:none; display:flex; flex-direction:column; gap:7px; margin-top:10px;">
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>1 video/day if you can sustain it — volume matters most</li>
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>5–6/week minimum to stay in rotation</li>
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>Batch film on one or two days, edit throughout week</li>
+          <li style="font-size:13px; padding-left:12px; position:relative; line-height:1.45;"><span style="position:absolute;left:0;color:var(--muted);font-size:11px;">—</span>Best times: 6am, 12pm, or 7pm–9pm EST</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer>
+  made for rachel (@rchhhll / @rchhhll_) — click any card to expand details
+</footer>
+
+<script>
+  function toggleCard(card) {
+    const wasExpanded = card.classList.contains('expanded');
+    // collapse all
+    document.querySelectorAll('.card.expanded').forEach(c => c.classList.remove('expanded'));
+    if (!wasExpanded) card.classList.add('expanded');
+  }
+
+  // filtering
+  const filterBtns = document.querySelectorAll('.filter-btn');
+  filterBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      filterBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const filter = btn.dataset.filter;
+      const cards = document.querySelectorAll('.card[data-cats]');
+      cards.forEach(card => {
+        if (filter === 'all') {
+          card.removeAttribute('data-hidden');
+        } else {
+          const cats = card.dataset.cats.split(' ');
+          if (cats.includes(filter)) {
+            card.removeAttribute('data-hidden');
+          } else {
+            card.setAttribute('data-hidden', 'true');
+            card.classList.remove('expanded');
+          }
+        }
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
